@@ -1,0 +1,32 @@
+{
+  "channel": {
+    "name": "Di Balik Kenyataan",
+    "language": "id-ID",
+    "format": "documentary"
+  },
+  "video": {
+    "title": "Jika Seluruh Manusia Tiba-Tiba Menghilang, Apa yang Terjadi pada Bumi?",
+    "target_duration_seconds": 900,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "aspect_ratio": "16:9",
+    "container": "mp4"
+  },
+  "editorial": {
+    "tone": ["mysterious", "scientific", "cinematic"],
+    "distinguish_facts_hypotheses_unknowns": true,
+    "avoid_misleading_visuals": true,
+    "avoid_repetitive_scenes": true
+  },
+  "sections": [
+    {"number": 1, "title": "Dunia tanpa manusia", "start": 0, "end": 90},
+    {"number": 2, "title": "Sistem dunia berhenti", "start": 90, "end": 210},
+    {"number": 3, "title": "Hewan yang ditinggalkan", "start": 210, "end": 330},
+    {"number": 4, "title": "Alam mengambil alih kota", "start": 330, "end": 450},
+    {"number": 5, "title": "Bumi tidak langsung melupakan perubahan iklim", "start": 450, "end": 570},
+    {"number": 6, "title": "Ketika jejak peradaban mulai menghilang", "start": 570, "end": 720},
+    {"number": 7, "title": "Apakah Bumi lebih baik tanpa manusia?", "start": 720, "end": 840},
+    {"number": 8, "title": "Penutup", "start": 840, "end": 900}
+  ]
+}
