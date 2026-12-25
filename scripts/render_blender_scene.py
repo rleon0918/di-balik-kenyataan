@@ -18,7 +18,8 @@ scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.samples = 8
-scene.cycles.use_denoising = True
+# Disable denoising: Ubuntu's Blender package is built without OpenImageDenoiser.
+scene.cycles.use_denoising = False
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 4
 scene.render.resolution_x = 1280
