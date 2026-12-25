@@ -1,0 +1,52 @@
+name: Blender 3D Preview
+
+on:
+  push:
+    branches:
+      - feature/blender-3d-prototype
+    paths:
+      - "scripts/render_blender_scene.py"
+      - ".github/workflows/render-blender-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Show Blender version
+        run: blender --version | head -n 2
+
+      - name: Render 3D scene on CPU
+        env:
+          OUTPUT_VIDEO: ${{ runner.temp }}/blender-city-preview.mp4
+        run: |
+          blender --background --factory-startup --python scripts/render_blender_scene.py
+
+      - name: Verify rendered video
+        run: |
+          test -s "${{ runner.temp }}/blender-city-preview.mp4"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "${{ runner.temp }}/blender-city-preview.mp4"
+
+      - name: Upload Blender preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-3d-city-preview
+          path: ${{ runner.temp }}/blender-city-preview.mp4
+          if-no-files-found: error
+          retention-days: 7
